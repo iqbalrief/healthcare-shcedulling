@@ -1,0 +1,141 @@
+
+// GraphQL Mutations and Queries for Schedule Service
+// Customer Mutations and Queries
+mutation CreateCustomer {
+  createCustomer(input: { name: "Hhaha", email: "hhaha@gmail.com" }) {
+    id
+    name
+    email
+  }
+}
+
+
+mutation UpdateCustomer {
+  updateCustomer(input: { id: "ddf720ae-fe16-45ce-b3d8-921becbf18df", name: "John Wick" }) {
+    id
+    name
+    email
+  }
+}
+
+mutation DeleteCustomer {
+  deleteCustomer(id: "uuid") {
+    id
+    name
+  }
+}
+
+query FindAllCustomer {
+  getAllCustomers(skip: 0, take: 10) {
+    id
+    name
+    email
+    createdAt
+  }
+}
+
+query FindByIdCustomer {
+  getByCustomerId(id: "2ee7b82f-ca83-4eb4-9fd8-2ab20ac3b7ff") {
+    id
+    name
+    email
+    createdAt
+  }
+}
+
+
+
+/// Doctor Mutations and Queries
+
+mutation CreateDoctor {
+  createDoctor(input: { name: "Dr. Helena" }) {
+    id
+    name
+  }
+}
+
+mutation UpdateDoctor {
+  updateDoctor(input: { id: "uuid", name: "Dr. Strengh." }) {
+    id
+    name
+  }
+}
+
+mutation DeleteDoctor {
+  deleteDoctor(id: "uuid") {
+    id
+    name
+  }
+}
+
+
+//schedule Mutations and Queries
+
+mutation CreateSchedule {
+  createSchedule(createScheduleInput: {
+    doctorId: "uuid",
+    customerId: "uuid",
+    scheduledAt: "2026-02-05T10:00:00Z",
+    objective: "Cek darah"
+  }) {
+    id
+    scheduledAt
+    objective
+    doctorId
+    customerId
+    createdAt
+    updatedAt
+  }
+}
+
+mutation updateSchedule {
+  updateSchedule(updateScheduleDto: {
+    id: "uuid",
+    doctorId: "uuid",
+    customerId: "uuid",
+    scheduledAt: "2026-02-12T11:00:00Z",
+    objective: "Cek tekanan darah"
+  }) {
+    id
+    objective
+    scheduledAt
+    doctorId
+    customerId
+  }
+}
+
+mutation DeleteSchedule {
+  removeSchedule(id: "uuid") {
+    id
+    objective
+    scheduledAt
+    doctorId
+    customerId
+  }
+}
+
+query FindAllSchedule {
+  getAllSchedule {
+    id
+    objective
+    customerId
+    doctorId
+    scheduledAt
+    createdAt
+    updatedAt
+  }
+}
+
+query FindAllScheduleById {
+  getScheduleById(id: "uuid") {
+    id
+    objective
+    customerId
+    doctorId
+    scheduledAt
+    createdAt
+    updatedAt
+  }
+}
+
+

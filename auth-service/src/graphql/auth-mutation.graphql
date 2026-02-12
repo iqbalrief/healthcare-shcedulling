@@ -1,0 +1,32 @@
+mutation Login {
+  login(input: { email: "johhnwick@mail.com", password: "secret123" }) {
+    access_token
+    user {
+      id
+      email
+      name
+    }
+  }
+}
+
+mutation Register {
+  register(input: { 
+    email: "johnwick@mail.com", 
+    password: "secret123",
+    name: "John Wick"       
+  }) {
+    id
+    email
+    name
+  }
+}
+
+
+
+query ValidateToken {
+  validateToken(token: "bearer token") {
+    id
+    email
+    name
+  }
+}

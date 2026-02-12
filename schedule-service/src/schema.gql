@@ -1,0 +1,148 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type CustomerModel {
+  """Unique identifier of the customer"""
+  id: ID!
+
+  """Name of the customer"""
+  name: String!
+
+  """Email address of the customer"""
+  email: String!
+
+  """Timestamp when the customer was created"""
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type DoctorModel {
+  id: ID!
+  name: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type ScheduleModel {
+  id: ID!
+  objective: String!
+  customerId: String!
+  doctorId: String!
+  scheduledAt: DateTime!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type Query {
+  """Get all customers"""
+  getAllCustomers(skip: Int! = 0, take: Int! = 10): [CustomerModel!]!
+  getByCustomerId(id: String!): CustomerModel!
+
+  """Get all doctors"""
+  getAllDoctors(skip: Int! = 0, take: Int! = 10): [DoctorModel!]!
+
+  """Get a doctor by ID"""
+  getByIdDoctors(id: String!): DoctorModel!
+
+  """Get all schedules for a specific doctor with pagination support"""
+  getAllSchedule(skip: Int! = 0, take: Int! = 10): [ScheduleModel!]!
+
+  """Get schedule by ID"""
+  getScheduleById(id: String!): ScheduleModel!
+}
+
+type Mutation {
+  """Create a new customer"""
+  createCustomer(input: CreateCustomerDto!): CustomerModel!
+
+  """Update an existing customer"""
+  updateCustomer(input: UpdateCustomerDto!): CustomerModel!
+
+  """Delete a customer"""
+  deleteCustomer(id: String!): CustomerModel!
+
+  """Create a new doctor"""
+  createDoctor(input: CreateDoctorDto!): DoctorModel!
+
+  """Update an existing doctor"""
+  updateDoctor(input: UpdateDoctorDto!): DoctorModel!
+  deleteDoctors(id: String!): DoctorModel!
+
+  """Create a new schedule for a doctor and customer"""
+  createSchedule(createScheduleInput: CreateScheduleDto!): ScheduleModel!
+
+  """Update an existing schedule for a doctor and customer"""
+  updateSchedule(updateScheduleDto: UpdateScheduleDto!): ScheduleModel!
+
+  """Remove a schedule by ID"""
+  removeSchedule(id: String!): ScheduleModel!
+}
+
+input CreateCustomerDto {
+  """Name of the customer"""
+  name: String!
+
+  """Email address of the customer"""
+  email: String!
+}
+
+input UpdateCustomerDto {
+  """Name of the customer"""
+  name: String
+
+  """Email address of the customer"""
+  email: String
+
+  """Unique identifier of the customer"""
+  id: String!
+}
+
+input CreateDoctorDto {
+  """Name of the doctor"""
+  name: String!
+}
+
+input UpdateDoctorDto {
+  """Name of the doctor"""
+  name: String
+
+  """Unique identifier of the doctor"""
+  id: String!
+}
+
+input CreateScheduleDto {
+  """Unique identifier of the doctor"""
+  doctorId: String!
+
+  """Unique identifier of the customer"""
+  customerId: String!
+
+  """Date and time when the schedule is set"""
+  scheduledAt: DateTime!
+
+  """Objective or purpose of the schedule"""
+  objective: String!
+}
+
+input UpdateScheduleDto {
+  """Unique identifier of the doctor"""
+  doctorId: String
+
+  """Unique identifier of the customer"""
+  customerId: String
+
+  """Date and time when the schedule is set"""
+  scheduledAt: DateTime
+
+  """Objective or purpose of the schedule"""
+  objective: String
+
+  """Unique identifier of the schedule"""
+  id: String!
+}
